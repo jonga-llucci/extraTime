@@ -216,3 +216,32 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openFromHash);
   else openFromHash();
 })();
+
+/* ---------- Pre-select the enquiry type from the link (e.g. /#enquiry-team-wear) ---------- */
+(function () {
+  var TYPES = {
+    'enquiry-1-to-1': '1-to-1 session',
+    'enquiry-small-group': 'Girls U13–U15 Small Group Session',
+    'enquiry-u10-u12': 'Girls U10–U12 Waiting List',
+    'enquiry-holiday-camp': 'Girls U13–U15 Holiday Camp',
+    'enquiry-team-wear': 'Team wear',
+    'enquiry-availability': 'Availability or pricing'
+  };
+  function apply() {
+    var wanted = TYPES[decodeURIComponent(location.hash.slice(1))];
+    var select = document.getElementById('enquiry_type');
+    if (!wanted || !select) return;
+    for (var i = 0; i < select.options.length; i++) {
+      if (select.options[i].value === wanted) {
+        select.selectedIndex = i;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        var section = document.getElementById('enquiry');
+        if (section && section.scrollIntoView) section.scrollIntoView();
+        return;
+      }
+    }
+  }
+  window.addEventListener('hashchange', apply);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  else apply();
+})();
